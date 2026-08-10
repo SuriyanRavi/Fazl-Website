@@ -51,7 +51,7 @@ export default function Nav() {
           isScrolled ? "shadow-xl py-3" : "py-5"
         }`}
       >
-        <div className="mx-auto max-w-[1200px] px-6 md:px-8 flex items-center justify-between">
+        <div className="relative mx-auto max-w-[1200px] px-6 md:px-8 flex items-center justify-between">
           {/* Logo */}
           <Link
             href="#"
@@ -67,6 +67,11 @@ export default function Nav() {
               priority
             />
           </Link>
+
+          {/* Centered Company Name on Mobile */}
+          <span className="md:hidden absolute left-1/2 -translate-x-1/2 font-sora font-extrabold text-lg text-midnight-navy tracking-wider select-none pointer-events-none">
+            FAZL
+          </span>
 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-8">
