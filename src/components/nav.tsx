@@ -131,8 +131,8 @@ export default function Nav() {
       {isMobileMenuOpen && (
         <div className="fixed inset-0 z-50 flex flex-col bg-midnight-navy p-6 text-white md:hidden">
           {/* Mobile Overlay Header */}
-          <div className="flex items-center justify-between py-5 border-b border-white/10 mb-8">
-            {/* White Logo */}
+          <div className="relative flex items-center justify-between py-5 border-b border-white/10 mb-8">
+            {/* Logo */}
             <Link
               href="#"
               onClick={handleLinkClick}
@@ -143,9 +143,14 @@ export default function Nav() {
                 alt="FAZL Logo"
                 width={90}
                 height={30}
-                className="h-8 w-auto object-contain brightness-0 invert"
+                className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-103"
               />
             </Link>
+
+            {/* Centered Company Name on Mobile Menu */}
+            <span className="absolute left-1/2 -translate-x-1/2 font-sora font-extrabold text-lg text-white tracking-wider select-none pointer-events-none">
+              FAZL
+            </span>
 
             {/* Close Button */}
             <button
