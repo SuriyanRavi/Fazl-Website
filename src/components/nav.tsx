@@ -72,7 +72,7 @@ export default function Nav() {
           <span className="md:hidden absolute left-1/2 -translate-x-1/2 font-sora font-extrabold text-lg text-midnight-navy tracking-wider select-none pointer-events-none">
             FAZL
           </span>
-
+ 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
@@ -129,27 +129,57 @@ export default function Nav() {
 
       {/* Full-Screen Mobile Overlay Menu */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 z-40 flex flex-col bg-midnight-navy p-6 pt-24 text-white animate-fade-in md:hidden">
-          <div className="flex flex-col gap-6 text-center text-heading-lg font-dm-sans font-medium">
+        <div className="fixed inset-0 z-50 flex flex-col bg-midnight-navy p-6 text-white md:hidden">
+          {/* Mobile Overlay Header */}
+          <div className="flex items-center justify-between py-5 border-b border-white/10 mb-8">
+            {/* White Logo */}
+            <Link
+              href="#"
+              onClick={handleLinkClick}
+              className="flex items-center gap-2 group"
+            >
+              <Image
+                src="/images/logo/Fazl logo.png"
+                alt="FAZL Logo"
+                width={90}
+                height={30}
+                className="h-8 w-auto object-contain brightness-0 invert"
+              />
+            </Link>
+
+            {/* Close Button */}
+            <button
+              onClick={() => setIsMobileMenuOpen(false)}
+              className="p-2 text-white hover:text-secondary-green transition-colors duration-200 cursor-pointer"
+              aria-label="Close menu"
+            >
+              <X className="h-6 w-6" />
+            </button>
+          </div>
+
+          {/* Links List */}
+          <div className="flex flex-col gap-4 text-left font-sora font-semibold text-subheading">
             {navLinks.map((link) => (
               <a
                 key={link.label}
                 href={link.href}
                 onClick={handleLinkClick}
-                className="hover:text-secondary-green transition-colors duration-200"
+                className="py-3 border-b border-white/5 hover:text-secondary-green transition-colors duration-200 flex items-center justify-between"
               >
-                {link.label}
+                <span>{link.label}</span>
+                <span className="text-white/20 text-caption font-normal">→</span>
               </a>
             ))}
           </div>
 
-          <div className="mt-auto flex flex-col gap-4">
+          {/* Bottom Actions */}
+          <div className="mt-auto flex flex-col gap-4 pb-4">
             <a
               href={`tel:${whatsappNumber}`}
               onClick={handleLinkClick}
-              className="flex items-center justify-center gap-3 rounded-buttons border border-white/20 py-4 font-dm-sans text-body text-white hover:bg-white/10 transition-colors"
+              className="flex items-center justify-center gap-3 rounded-buttons border border-white/20 py-3.5 font-dm-sans font-medium text-body text-white hover:bg-white/10 transition-colors"
             >
-              <Phone className="h-5 w-5" />
+              <Phone className="h-5 w-5 text-white/70" />
               <span>Call Support: {phoneNumber}</span>
             </a>
             
@@ -158,7 +188,7 @@ export default function Nav() {
               href={whatsappUrl}
               dataCta="mobile-nav-whatsapp"
               onClick={handleLinkClick}
-              className="w-full py-4 text-center justify-center"
+              className="w-full py-4 text-center justify-center shadow-lg"
               icon={
                 <Image
                   src="/icons/whatsapp.png"
@@ -173,7 +203,7 @@ export default function Nav() {
               WhatsApp Us Now
             </Button>
             
-            <p className="text-center text-caption text-steel-blue-gray mt-2">
+            <p className="text-center text-caption text-white/50 mt-1">
               Usually replies within 15 minutes · Mon–Sat
             </p>
           </div>
