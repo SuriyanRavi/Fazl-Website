@@ -21,7 +21,7 @@ export default function Footer() {
                 alt="FAZL Logo"
                 width={90}
                 height={30}
-                className="h-8 w-auto object-contain brightness-0 invert transition-transform duration-200 group-hover:scale-103"
+                className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-103"
               />
             </Link>
             
