@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { CheckSquare } from "lucide-react";
+import Image from "next/image";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -13,14 +13,16 @@ export default function Footer() {
           <div className="md:col-span-2 flex flex-col gap-4">
             <Link
               href="#"
-              className="flex items-center gap-2 text-heading font-sora font-bold text-white group"
+              className="flex items-center gap-2 group focus-visible:outline-2 focus-visible:outline-white rounded"
+              aria-label="FAZL homepage"
             >
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary-green text-white">
-                <CheckSquare className="h-5 w-5" strokeWidth={2.5} />
-              </div>
-              <span className="tracking-tight text-white">
-                FAZL<span className="text-secondary-green">.</span>
-              </span>
+              <Image
+                src="/images/logo/Fazl logo.png"
+                alt="FAZL Logo"
+                width={90}
+                height={30}
+                className="h-8 w-auto object-contain brightness-0 invert transition-transform duration-200 group-hover:scale-103"
+              />
             </Link>
             
             <p className="text-body-sm leading-relaxed max-w-sm">

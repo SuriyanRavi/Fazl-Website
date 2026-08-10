@@ -171,7 +171,7 @@ export default function ContactCta() {
                 dataCta="contact-direct-call"
                 className="justify-center"
               >
-                📞 Call {phoneNumber}
+                 Call {phoneNumber}
               </Button>
 
               <Button

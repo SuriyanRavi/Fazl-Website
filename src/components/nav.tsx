@@ -4,7 +4,7 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import Button from "./ui/button";
-import { Phone, Menu, X, CheckSquare } from "lucide-react";
+import { Phone, Menu, X } from "lucide-react";
 
 export default function Nav() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -55,14 +55,17 @@ export default function Nav() {
           {/* Logo */}
           <Link
             href="#"
-            className="flex items-center gap-2 text-heading font-sora font-bold text-midnight-navy group"
+            className="flex items-center gap-2 group focus-visible:outline-2 focus-visible:outline-primary-blue rounded"
+            aria-label="FAZL homepage"
           >
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-secondary-green text-white transition-transform duration-200 group-hover:scale-105">
-              <CheckSquare className="h-5 w-5" strokeWidth={2.5} />
-            </div>
-            <span className="tracking-tight">
-              FAZL<span className="text-secondary-green">.</span>
-            </span>
+            <Image
+              src="/images/logo/Fazl logo.png"
+              alt="FAZL Logo"
+              width={90}
+              height={30}
+              className="h-8 w-auto object-contain transition-transform duration-200 group-hover:scale-103"
+              priority
+            />
           </Link>
 
           {/* Desktop Nav Links */}
